@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Project page for GARDEN: Gravity-Aligned Reconstruction of Disentangled ENvironments from RGB images (ECCV 2026)."
+  />
+  <meta
+    name="keywords"
+    content="GARDEN, gravity-aligned reconstruction, physically-grounded scene factorization, structured hybrid representation, RGB reconstruction, physics simulation, ECCV 2026"
+  />
+  <title>GARDEN | Project Page</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --text: #22223b;
+      --muted: #667085;
+      --border: #e4e7ec;
+      --panel: #ffffff;
+      --panel-soft: #f8fafc;
+      --blue: #2b5fad;
+      --blue-dark: #4a4e69;
+      --green: #5c8576;
+      --green-soft: #709d88;
+      --shadow: 0 14px 34px rgba(15, 23, 42, 0.06);
+      --radius: 20px;
+      --fs-hero: clamp(1.9rem, 3.6vw, 2.45rem);
+      --fs-section: 1.7rem;
+      --fs-meta: 1.3rem;
+      --fs-body: 1rem;
+      --table-font-size: 0.9rem;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Lato", sans-serif;
+      font-size: var(--fs-body);
+      color: var(--text);
+      background: #fff;
+    }
+
+    a { color: var(--blue); transition: color 0.18s ease; }
+    a:hover { color: var(--blue-dark); text-decoration: none; }
+
+    .page { max-width: 1100px; margin: 0 auto; padding: 28px 24px 40px; }
+
+    .side-nav {
+      position: fixed;
+      left: max(16px, calc((100vw - 1100px) / 2 - 210px));
+      top: 50%;
+      transform: translateY(-50%);
+      width: 120px;
+      border-radius: var(--radius);
+      z-index: 1000;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.24s ease, transform 0.24s ease, visibility 0s linear 0s;
+    }
+
+    .side-nav.is-hidden {
+      opacity: 0;
+      transform: translateY(-50%) translateX(-10px);
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.24s ease, visibility 0s linear 0.24s;
+    }
+
+    .side-nav a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .side-nav a:hover { background: #f4f8f6; }
+    .side-nav a.active { background: #eef5f0; color: var(--green); font-weight: 600; }
+
+    .content { display: grid; gap: 0; }
+    .content-group { display: grid; gap: 32px; }
+    .content-group-intro { gap: 16px; padding-top: 20px; }
+    .content-group-main { gap: 56px; }
+    .content-group-citation { padding-bottom: 64px; }
+    .content-group + .content-group { margin-top: 120px; }
+
+    .hero, .section-card {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .hero { padding: 0; text-align: center; display: grid; gap: 28px; justify-items: center; }
+
+    .hero-title-region {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .hero-bg { display: block; width: 100%; height: auto; }
+
+    .hero-veil {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 32px;
+      text-align: center;
+      padding: 26px;
+      box-sizing: border-box;
+    }
+
+    .hero-block { display: grid; gap: 13px; justify-items: center; width: 100%; }
+
+    h1, h2, h3, h4 { font-weight: 700; }
+
+    h1 {
+      margin: 0;
+      font-size: var(--fs-hero);
+      line-height: 1.34;
+      letter-spacing: -0.01em;
+      word-spacing: 0.06em;
+      font-weight: 600;
+    }
+
+    h2 { margin: 0 0 10px; font-size: var(--fs-section); text-align: center; letter-spacing: 0.03em; }
+    h3 { font-size: var(--fs-meta); text-align: center; font-weight: 500; }
+
+    .title-mark {
+      display: inline-block;
+      background: linear-gradient(to top, #5c8576 0%, #709d88 52%, #8ab39d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      text-shadow: 0 1px 3px rgba(112, 157, 136, 0.16);
+    }
+
+    .acro { color: var(--green); font-weight: 700; }
+
+    .venue-row { margin: 0; color: #475467; font-size: 1.45rem; font-weight: 600; letter-spacing: 0.08em; }
+    .venue-row .venue-strong { color: var(--green); font-weight: 700; }
+
+    .authors { max-width: 1100px; margin: 0 auto; color: #344054; font-size: var(--fs-meta); line-height: 1.9; }
+    .author-link { color: #22324b; font-weight: 500; display: inline-block; margin: 0 8px 0 0; }
+    a.author-link:hover { color: var(--green); }
+    .author-link sup { color: var(--muted); font-weight: 600; }
+
+    .affiliations { color: var(--muted); font-size: var(--fs-body); line-height: 1.8; }
+    .affiliation-item { display: inline-flex; align-items: center; gap: 6px; }
+    .affiliation-item + .affiliation-item { margin-left: 18px; }
+    .affiliation-item i { color: #7c93bb; font-size: 0.95em; }
+    .note-line { font-size: 0.92rem; margin-top: -10px; }
+    .note-line .mail-mark { color: var(--green); font-weight: 700; }
+
+    .hero-buttons { margin: 0; color: #475467; font-size: var(--fs-meta); line-height: 1.8; }
+    .hero-button { display: inline; color: #23334c; font-weight: 600; }
+    .hero-button:hover { color: var(--green); }
+    .hero-button[data-disabled="true"],
+    .hero-button[data-disabled="true"]:hover { color: #98a2b3; cursor: default; }
+    .hero-button-note { font-weight: 500; font-size: 0.9em; color: #98a2b3; display: none; }
+    .hero-button:hover .hero-button-note { display: inline; }
+    .hero-button i { margin-right: 6px; }
+    .button-sep { color: #98a2b3; margin: 0 10px; }
+
+    .section-card { padding: 0; }
+    .section-header { margin-bottom: 18px; text-align: center; }
+
+    .section-description, .section-card p, .figure-caption, .citation-note {
+      color: #475467;
+      line-height: 1.8;
+    }
+
+    .section-card p.body-text { text-indent: 2em; }
+
+    ul.method-list { padding-left: 1.3em; margin: 6px 0 0; }
+    ul.method-list li { margin-bottom: 9px; }
+    ul.method-list li::marker { color: var(--green); }
+
+    .tldr-inline {
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 16px 22px;
+      border-left: 3px solid #b8d5c4;
+      border-radius: 12px;
+      background: #f6fbf8;
+      color: #344054;
+      text-align: left;
+    }
+    .tldr-label { color: var(--green); font-weight: 700; letter-spacing: 0.02em; }
+
+    .subsection-title {
+      margin: 30px 0 8px;
+      font-size: 1.16rem;
+      font-weight: 700;
+      text-align: left;
+      color: #2a3a33;
+    }
+    .subsection-title .num {
+      color: var(--green);
+      font-style: italic;
+      margin-right: 8px;
+    }
+
+    .method-figure { margin-top: 20px; }
+    .method-figure img {
+      width: 100%;
+      border-radius: 12px;
+      background: #fff;
+      display: block;
+    }
+    .figure-wide { width: 100%; margin: 22px auto 4px; }
+    .figure-narrow { width: 72%; margin: 22px auto 4px; }
+    .figure-half { width: 56%; margin: 22px auto 4px; }
+    .figure-caption { margin-top: 12px; color: #475467; line-height: 1.7; font-size: 0.95rem; text-align: center; }
+    .figure-caption strong { color: #2a3a33; }
+    .figure-note { margin: 0 0 12px; color: #475467; line-height: 1.7; font-size: 0.95rem; text-align: center; }
+    .figure-note strong { color: #2a3a33; }
+
+    .video-figure { width: 100%; margin: 6px auto 0; }
+    .video-figure video {
+      width: 100%;
+      border-radius: 14px;
+      background: #000;
+      display: block;
+      box-shadow: var(--shadow);
+    }
+
+    .metrics-explain { margin: 0 0 18px; padding: 0; }
+    .metrics-explain p { margin: 0; font-size: 0.95rem; }
+    .metrics-explain p + p { margin-top: 8px; }
+
+    .table-block + .table-block { margin-top: 40px; }
+    .table-block h3 { margin-bottom: 22px; color: #344054; }
+    .table-block h3 .camera-note {
+      margin-left: 8px; color: #98a2b3; font-style: italic; font-size: 0.85em; font-weight: 400;
+    }
+
+    .results-table { width: 100%; border-collapse: collapse; margin-bottom: 0; table-layout: fixed; }
+    .results-table thead th {
+      background: #eef5f0;
+      color: #2a3a33;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: center;
+      border: none;
+      padding: 13px 14px;
+    }
+    .results-table thead th:first-child {
+      border-top-left-radius: 8px;
+      border-bottom-left-radius: 8px;
+    }
+    .results-table thead th:last-child {
+      border-top-right-radius: 8px;
+      border-bottom-right-radius: 8px;
+    }
+    .results-table td, .results-table th {
+      vertical-align: middle;
+      font-size: var(--table-font-size);
+      text-align: center;
+    }
+    .results-table tbody td {
+      border: none;
+      border-bottom: 1px solid #eef2f0;
+      padding: 13px 14px;
+      background: transparent;
+    }
+    .results-table tbody tr:last-child td { border-bottom: none; }
+    .results-table td:first-child, .results-table th:first-child { text-align: left; }
+    .results-table tbody tr:hover td { background: #fafcfb; }
+    .results-table strong { color: #2a3a33; }
+
+    .ours-row td { background: #f3f9f5; }
+    .ours-row:hover td { background: #eef5f0; }
+    .ours-row td:first-child, .ours-row td:first-child strong { color: #1f6b45; font-weight: 400; }
+
+    pre {
+      margin: 0;
+      padding: 18px;
+      border-radius: 16px;
+      background: #f6fbf8;
+      border: 1px solid #e2efe7;
+      color: #334155;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 1.02rem;
+    }
+
+    .page-footer {
+      width: 100%;
+      margin-top: 56px;
+      padding: 18px 24px;
+      background: #f5f5f5;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .page-footer p { margin: 0; }
+
+    @media (max-width: 1400px) { .side-nav { display: none; } }
+
+    @media (max-width: 768px) {
+      .page { padding: 18px; }
+      .hero-title-region { border-radius: 14px; }
+      .hero-bg { display: none; }
+      .hero-veil { position: relative; background: #f6faf8; gap: 18px; padding: 22px 14px; }
+      .figure-narrow, .figure-half { width: 100%; }
+      .affiliation-item + .affiliation-item { margin-left: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <aside class="side-nav">
+      <a href="#top">Top</a>
+      <a href="#overview">Video</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#citation">Citation</a>
+    </aside>
+
+    <main class="content">
+      <div class="content-group content-group-intro">
+        <section class="hero" id="top">
+          <div class="hero-title-region">
+            <img class="hero-bg" src="assets/teaser_bg.png" alt="" aria-hidden="true" />
+            <div class="hero-veil">
+            <div class="hero-block">
+              <h1>
+                <span class="title-mark">GARDEN</span>:
+                <span class="acro">G</span>ravity-<span class="acro">A</span>ligned
+                <span class="acro">R</span>econstruction of <br />
+                <span class="acro">D</span>isentangled
+                <span class="acro">EN</span>vironments from RGB Images
+              </h1>
+            </div>
+
+            <div class="hero-block">
+              <div class="venue-row">
+                <span class="venue-strong">ECCV 2026</span>
+              </div>
+            </div>
+
+            <div class="hero-block">
+              <div class="authors">
+                <a class="author-link" href="https://sunjiahaovo.github.io/" target="_blank" rel="noopener noreferrer">Jiahao Sun<sup>1,2,*</sup></a>
+                <a class="author-link" href="https://kune1008.github.io/" target="_blank" rel="noopener noreferrer">Dingkun Wei<sup>1,2,*</sup></a>
+                <a class="author-link" href="https://zehongs.github.io/" target="_blank" rel="noopener noreferrer">Zehong Shen<sup>2,&dagger;</sup></a>
+                <a class="author-link" href="https://hyzhou404.github.io/" target="_blank" rel="noopener noreferrer">Hongyu Zhou<sup>1,2,*</sup></a>
+                <a class="author-link" href="https://shenyujun.github.io/" target="_blank" rel="noopener noreferrer">Yujun Shen<sup>2,&#9993;</sup></a>
+                <a class="author-link" href="https://person.zju.edu.cn/LiangLi" target="_blank" rel="noopener noreferrer">Liang Li<sup>1,&#9993;</sup></a>
+              </div>
+              <div class="affiliations">
+                <span class="affiliation-item"><i class="fa fa-university" aria-hidden="true"></i><span><sup>1</sup>Zhejiang University</span></span>
+                <span class="affiliation-item"><i class="fa fa-building" aria-hidden="true"></i><span><sup>2</sup>Ant Group</span></span>
+              </div>
+              <div class="affiliations note-line">
+                <span class="affiliation-item"><sup>*</sup>Work done during internships at Ant Group</span>
+                <span class="affiliation-item"><sup>&dagger;</sup>Project lead</span>
+                <span class="affiliation-item"><span class="mail-mark">&#9993;</span>Corresponding author</span>
+              </div>
+            </div>
+
+            <div class="hero-block">
+              <div class="hero-buttons">
+                <a class="hero-button" href="https://arxiv.org/abs/2606.03921" target="_blank" rel="noopener noreferrer">
+                  <i class="ai ai-arxiv"></i>
+                  arXiv
+                </a><span class="button-sep">/</span>
+                <a class="hero-button" id="hero-citation-copy" href="#citation">
+                  <i class="fa fa-quote-right"></i>
+                  <span id="hero-citation-copy-label">Citation</span>
+                </a><span class="button-sep">/</span>
+                <a class="hero-button" data-disabled="true" href="#top" aria-disabled="true">
+                  <i class="fa fa-github"></i>
+                  Code <span class="hero-button-note">(Coming Soon)</span>
+                </a>
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card" id="overview">
+          <p class="tldr-inline">
+            <span class="tldr-label">TL;DR </span>
+            &nbsp; GARDEN turns multi-view RGB into a <strong>gravity-aligned, simulation-ready</strong> scene.
+          </p>
+          <div class="video-figure" style="margin-top: 52px">
+            <video controls autoplay muted loop playsinline preload="metadata" poster="assets/video_poster.jpg">
+              <source src="assets/supplementary_video.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </section>
+      </div>
+
+      <div class="content-group content-group-main">
+        <section class="section-card" id="abstract">
+          <div class="section-header"><h2>Abstract</h2></div>
+          <p class="body-text">
+            Converting multi-view RGB into simulation-ready 3D scenes is hard because reconstruction pipelines produce
+            <strong>monolithic geometry</strong>&mdash;defined up to an arbitrary global rotation and entangling objects with
+            the background&mdash;while CAD-retrieval fixes sacrifice scene-specific fidelity. We propose <strong>GARDEN</strong>,
+            an RGB-only framework that reformulates reconstruction as <em>physically-grounded scene factorization</em>: using
+            <strong>gravity as a universal prior</strong>, it aligns the scene to a Gravity-View frame, recovers
+            object-centric rigid meshes with accurate 6-DoF poses, and removes duplicate object geometry from the background.
+            The resulting <strong>structured hybrid representation</strong> is directly simulation-ready while preserving
+            visual realism, improving placement reliability, disentanglement, and efficiency over retrieval-based baselines.
+          </p>
+        </section>
+
+        <section class="section-card" id="method">
+          <div class="section-header"><h2>Method</h2></div>
+          <p class="section-description">
+            GARDEN casts reconstruction as gravity-driven <em>physically-grounded factorization</em>. From multi-view RGB, it
+            builds a unified <strong>Gravity-View (GV)</strong> frame to resolve orientation ambiguity, then splits the scene
+            into independent rigid objects (explicit 6-DoF meshes) and a clean background (point cloud or 3DGS)&mdash;a
+            <strong>structured hybrid representation</strong> ready for both physics simulation and photorealistic rendering.
+          </p>
+
+          <div class="method-figure figure-wide" style="margin-bottom: 30px">
+            <img src="assets/pipeline.png" alt="Overview of the GARDEN pipeline" />
+          </div>
+
+          <p class="section-description">The pipeline has four stages:</p>
+          <ul class="section-description method-list">
+            <li><strong>Gravity-View alignment.</strong> A lightweight module reuses DepthAnything-3 camera tokens to
+              regress the rotation into a gravity-aligned frame, resolving the global orientation ambiguity left by
+              multi-view foundation models.</li>
+            <li><strong>Target-driven object factorization.</strong> From a single 2D box (user- or VLM-provided), SAM-3
+              and SAM-3D recover a complete amodal mesh, and FoundationPose refines its 6-DoF pose&mdash;reduced to
+              translation and yaw thanks to the fixed vertical axis.</li>
+            <li><strong>Point-conditional background disentanglement.</strong> A Transformer-based point classifier
+              removes the duplicated object geometry from the scene while preserving a high-fidelity background.</li>
+            <li><strong>Unified physics simulation.</strong> Object and floor meshes drive rigid-body dynamics while the
+              cleaned background provides a photorealistic backdrop in a shared, gravity-consistent frame.</li>
+          </ul>
+        </section>
+
+        <section class="section-card" id="results">
+          <div class="section-header"><h2>Results</h2></div>
+
+          <p class="section-description">
+            Following the LiteReality protocol, we evaluate GARDEN on object-centric perceptual quality and holistic scene
+            quality, and additionally assess gravity-estimation accuracy. Unless noted, GARDEN's rendering results are
+            measured <em>after a 10-second MuJoCo simulation</em>, a conservative stress test that penalizes any
+            gravity-inconsistent placement.
+          </p>
+
+          <div class="method-figure figure-wide">
+            <p class="figure-note">
+              <strong>Cross-dataset comparison</strong> against SAM-3D and DepthAnything-3. Results are shown from
+              post-simulation states.
+            </p>
+            <img src="assets/qualitative.png" alt="Cross-dataset qualitative comparison" />
+          </div>
+
+          <div class="metrics-explain">
+            <p><em>RMSE and LPIPS: lower is better. SSIM: higher is better. The best result in each column is in
+              <strong>bold</strong>.</em></p>
+          </div>
+
+          <div class="table-block">
+            <h3>Object-Centric Material Recovery</h3>
+            <div class="table-responsive">
+              <table class="table table-hover results-table">
+                <thead>
+                  <tr><th>Method</th><th>RMSE &darr;</th><th>SSIM &uarr;</th><th>LPIPS &darr;</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>MIR</td><td>0.2377</td><td>0.3981</td><td>0.6111</td></tr>
+                  <tr><td>PhotoShape</td><td>0.3225</td><td>0.2371</td><td>0.6558</td></tr>
+                  <tr><td>MIR + AO</td><td>0.2156</td><td>0.4203</td><td>0.5899</td></tr>
+                  <tr><td>Sem&amp;Vis</td><td>0.2835</td><td>0.3758</td><td>0.6362</td></tr>
+                  <tr><td>LiteReality</td><td>0.2163</td><td>0.4353</td><td>0.5854</td></tr>
+                  <tr class="ours-row"><td><strong>Ours (3DGS, post-sim)</strong></td><td>0.1880</td><td>0.4181</td><td>0.5035</td></tr>
+                  <tr class="ours-row"><td><strong>Ours (point cloud, post-sim)</strong></td><td>0.1887</td><td>0.4240</td><td>0.4444</td></tr>                  <tr class="ours-row"><td><strong>Ours (3DGS, static)</strong></td><td>0.1796</td><td>0.4494</td><td>0.4182</td></tr>
+                  <tr class="ours-row"><td><strong>Ours (point cloud, static)</strong></td><td><strong>0.1736</strong></td><td><strong>0.4656</strong></td><td><strong>0.3680</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="table-block">
+            <h3>Holistic Graphics-Ready Scene</h3>
+            <div class="table-responsive">
+              <table class="table table-hover results-table">
+                <thead>
+                  <tr><th>Method</th><th>RMSE &darr;</th><th>SSIM &uarr;</th><th>LPIPS &darr;</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Phone2Proc</td><td>0.3604</td><td>0.5512</td><td>0.7338</td></tr>
+                  <tr><td>ACDC</td><td>0.3653</td><td>0.5531</td><td>0.7364</td></tr>
+                  <tr><td>ACDC + Sem&amp;Vis</td><td>0.3226</td><td>0.5425</td><td>0.6717</td></tr>
+                  <tr><td>ACDC + MIR</td><td>0.3046</td><td>0.5492</td><td>0.6648</td></tr>
+                  <tr><td>LiteReality</td><td>0.2664</td><td>0.5818</td><td>0.6522</td></tr>
+                  <tr class="ours-row"><td><strong>Ours (3DGS, post-sim)</strong></td><td>0.1670</td><td>0.5573</td><td>0.4709</td></tr>
+                  <tr class="ours-row"><td><strong>Ours (point cloud, post-sim)</strong></td><td>0.1616</td><td>0.5735</td><td>0.4081</td></tr>
+                  <tr class="ours-row"><td><strong>Ours (3DGS, static)</strong></td><td>0.1593</td><td>0.5718</td><td>0.4379</td></tr>
+                  <tr class="ours-row"><td><strong>Ours (point cloud, static)</strong></td><td><strong>0.1511</strong></td><td><strong>0.5916</strong></td><td><strong>0.3770</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="table-block">
+            <h3>Gravity Estimation Accuracy <span class="camera-note">angular error in degrees, lower is better</span></h3>
+            <div class="table-responsive">
+              <table class="table table-hover results-table">
+                <colgroup>
+                  <col style="width: 19%" />
+                  <col style="width: 13.5%" /><col style="width: 13.5%" /><col style="width: 13.5%" />
+                  <col style="width: 13.5%" /><col style="width: 13.5%" /><col style="width: 13.5%" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th rowspan="2">Method</th>
+                    <th colspan="3">Hypersim</th>
+                    <th colspan="3">TartanAir</th>
+                  </tr>
+                  <tr>
+                    <th>Mean &darr;</th><th>P90 &darr;</th><th>Fail@10 &darr;</th>
+                    <th>Mean &darr;</th><th>P90 &darr;</th><th>Fail@10 &darr;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Plane-RANSAC</td><td>24.87</td><td>89.68</td><td>26.7</td><td>19.26</td><td>83.22</td><td>34.4</td></tr>
+                  <tr><td>Normal clustering</td><td>30.98</td><td>89.77</td><td>33.3</td><td>21.33</td><td>88.70</td><td>37.5</td></tr>
+                  <tr><td>COLMAP's Manhattan</td><td>2.62</td><td>6.38</td><td><strong>0.0</strong></td><td>8.37</td><td>15.91</td><td>12.5</td></tr>
+                  <tr><td>GeoCalib</td><td>7.59</td><td>4.79</td><td>6.7</td><td>3.01</td><td>6.50</td><td>9.4</td></tr>
+                  <tr><td>GeoCalib + RANSAC</td><td>1.71</td><td>3.79</td><td><strong>0.0</strong></td><td>2.69</td><td>5.91</td><td>9.4</td></tr>
+                  <tr class="ours-row"><td><strong>Ours GV</strong></td><td><strong>1.40</strong></td><td><strong>1.90</strong></td><td><strong>0.0</strong></td><td><strong>1.56</strong></td><td><strong>3.48</strong></td><td><strong>0.0</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="content-group content-group-citation">
+        <section class="section-card" id="citation">
+          <div class="section-header"><h2>Citation</h2></div>
+          <pre>@inproceedings{sun2026garden,
+  title     = {GARDEN: Gravity-Aligned Reconstruction of Disentangled ENvironments from RGB images},
+  author    = {Sun, Jiahao and Wei, Dingkun and Shen, Zehong and Zhou, Hongyu and Shen, Yujun and Li, Liang},
+  booktitle = {Proceedings of the European Conference on Computer Vision (ECCV)},
+  year      = {2026}
+}</pre>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer class="page-footer" role="contentinfo">
+    <p>&copy; 2026 GARDEN Authors &middot; Zhejiang University &amp; Ant Group. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // --- Citation copy ---
+    const citationButton = document.getElementById("hero-citation-copy");
+    const citationButtonLabel = document.getElementById("hero-citation-copy-label");
+    const citationCodeBlock = document.querySelector("#citation pre");
+
+    async function copyCitationToClipboard() {
+      if (!citationCodeBlock) return false;
+      const citationText = citationCodeBlock.textContent;
+      if (!citationText) return false;
+      try {
+        await navigator.clipboard.writeText(citationText);
+        return true;
+      } catch (error) {
+        const fallbackInput = document.createElement("textarea");
+        fallbackInput.value = citationText;
+        fallbackInput.setAttribute("readonly", "");
+        fallbackInput.style.position = "fixed";
+        fallbackInput.style.opacity = "0";
+        document.body.appendChild(fallbackInput);
+        fallbackInput.select();
+        let copied = false;
+        try { copied = document.execCommand("copy"); } catch (e) { copied = false; }
+        document.body.removeChild(fallbackInput);
+        return copied;
+      }
+    }
+
+    if (citationButton) {
+      const defaultText = citationButtonLabel ? citationButtonLabel.textContent : "Citation";
+      citationButton.addEventListener("click", async (event) => {
+        event.preventDefault();
+        const copied = await copyCitationToClipboard();
+        if (citationButtonLabel) citationButtonLabel.textContent = copied ? "Copied!" : "Copy failed";
+        window.setTimeout(() => {
+          if (citationButtonLabel) citationButtonLabel.textContent = defaultText;
+        }, 1200);
+      });
+    }
+
+    // --- Side-nav active highlighting ---
+    const sideNav = document.querySelector(".side-nav");
+    const navLinks = Array.from(document.querySelectorAll(".side-nav a"));
+
+    function setActiveNav(hash) {
+      const shouldHideNav = hash === "#top";
+      if (sideNav) sideNav.classList.toggle("is-hidden", shouldHideNav);
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", !shouldHideNav && link.getAttribute("href") === hash);
+      });
+    }
+
+    const observedSections = ["top", "overview", "abstract", "method", "results", "citation"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    function syncNavAtPageEdges() {
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const pageBottom = document.documentElement.scrollHeight;
+      if (pageBottom - scrollBottom <= 12) {
+        setActiveNav("#citation");
+      } else if (window.scrollY <= 8) {
+        setActiveNav("#top");
+      }
+    }
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length) {
+          setActiveNav("#" + visible[0].target.id);
+          syncNavAtPageEdges();
+        }
+      },
+      { rootMargin: "-20% 0px -55% 0px", threshold: [0.15, 0.3, 0.6] }
+    );
+
+    observedSections.forEach((section) => sectionObserver.observe(section));
+
+    if (window.location.hash) setActiveNav(window.location.hash);
+    else setActiveNav("#top");
+
+    window.addEventListener("scroll", syncNavAtPageEdges, { passive: true });
+    window.addEventListener("resize", syncNavAtPageEdges);
+    syncNavAtPageEdges();
+  </script>
+</body>
+</html>
