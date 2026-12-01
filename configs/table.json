@@ -1,0 +1,23 @@
+{
+  "images": "../examples/table/images",
+  "objects": "../examples/table/objects.json",
+  "output_dir": "../../GARDEN-output/table",
+  "cache_dir": "../../GARDEN-cache",
+  "weights": {
+    "da3": "../inputs/checkpoints/da3/da3_giant.safetensors",
+    "gv": "../inputs/checkpoints/da3/R_c02gv.ckpt",
+    "dp": "../inputs/checkpoints/dp/dp_scannet-lr_5e-4_scannet_full_augs_0203_e099-s002000.ckpt",
+    "sam3": "../inputs/checkpoints/sam3/sam3.pt",
+    "sam3_bpe": "../inputs/checkpoints/sam3/bpe_simple_vocab_16e6.txt.gz",
+    "sam3d": "../inputs/checkpoints/sam3d/pipeline.yaml",
+    "foundationpose": "../inputs/checkpoints/foundationpose"
+  },
+  "devices": {
+    "da3": "cuda:0",
+    "sam3": "cuda:0",
+    "sam3d": "cuda:1",
+    "foundationpose": "cuda:1",
+    "dp": "cuda:1"
+  },
+  "seed": 42
+}
